@@ -137,6 +137,7 @@ export 'src/components/text/selectable.dart';
 export 'src/components/text/text.dart';
 export 'src/icons/bootstrap_icons.dart';
 export 'src/icons/lucide_icons.dart';
+export 'src/icons/material_icons.dart';
 export 'src/icons/radix_icons.dart';
 export 'src/shadcn_app.dart';
 export 'src/theme/color_scheme.dart';
