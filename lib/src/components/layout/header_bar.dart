@@ -166,11 +166,15 @@ class _HeaderBarState extends State<HeaderBar> {
 
     final gestureSettings = MediaQuery.maybeOf(context)?.gestureSettings;
 
-    final hasTrailing = widget.actions != null ||
+    final hasTrailingWindowControls =
         widget.isMinimizable == true ||
         widget.isRestorable == true ||
         widget.isMaximizable == true ||
         widget.isClosable == true;
+
+    final hasTrailing =
+        widget.actions != null ||
+        hasTrailingWindowControls;
 
     final leading = _backdropEffect(widget.leading);
 
@@ -207,7 +211,7 @@ class _HeaderBarState extends State<HeaderBar> {
             color: backgroundColor,
             border: border,
           ),
-          padding: EdgeInsets.symmetric(horizontal: 8 * theme.scaling),
+          padding: EdgeInsets.symmetric(horizontal: 4 * theme.scaling),
           height: widget.preferredSize.height,
           child: widget.centerActions
               ? NavigationToolbar(
@@ -233,13 +237,18 @@ class _HeaderBarState extends State<HeaderBar> {
                   middle: widget.title == null
                       ? null
                       : _backdropEffect(
-                          Text(
-                            widget.title!,
-                            style: titleTextStyle,
-                            maxLines: 1,
-                            textAlign: widget.centerTitle == true
-                                ? TextAlign.center
-                                : TextAlign.start,
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: widget.titleSpacing ?? 8 * theme.scaling,
+                            ),
+                            child: Text(
+                              widget.title!,
+                              style: titleTextStyle,
+                              maxLines: 1,
+                              textAlign: widget.centerTitle == true
+                                  ? TextAlign.center
+                                  : TextAlign.start,
+                            ),
                           ),
                         ),
                   trailing: !hasTrailing
@@ -249,10 +258,11 @@ class _HeaderBarState extends State<HeaderBar> {
                             Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Gap(8 * theme.scaling),
                                 ...?widget.actions,
-                                Gap(8 * theme.scaling),
-                                _buildWindowControls(),
+                                if (hasTrailingWindowControls) ...[
+                                  Gap(8 * theme.scaling),
+                                  _buildWindowControls(),
+                                ],
                               ],
                             ),
                           )!,
@@ -287,7 +297,7 @@ class _HeaderBarState extends State<HeaderBar> {
   Widget _buildWindowControls() {
     final theme = Theme.of(context);
     final bSpacing = 4.0 * theme.scaling;
-    final bPadding = EdgeInsets.only(left: 4 * theme.scaling);
+    final bPadding = EdgeInsets.symmetric(horizontal: bSpacing);
     return Padding(
       padding: bPadding,
       child: Row(
