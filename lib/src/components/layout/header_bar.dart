@@ -156,7 +156,7 @@ class _HeaderBarState extends State<HeaderBar> {
     );
 
     final defaultBorder = BorderSide(
-      strokeAlign: -1,
+      strokeAlign: BorderSide.strokeAlignOutside,
       color: light
           ? Colors.black.withValues(alpha: 0.1)
           : Colors.white.withValues(alpha: 0.06),
@@ -211,7 +211,7 @@ class _HeaderBarState extends State<HeaderBar> {
           ),
         },
         child: Container(
-          foregroundDecoration: BoxDecoration(
+          decoration: BoxDecoration(
             color: backgroundColor,
             border: border,
           ),
