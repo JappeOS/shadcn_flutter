@@ -26,6 +26,9 @@ class HeaderBar extends StatefulWidget implements PreferredSizeWidget {
   /// Whether the title should be centered.
   final bool? centerTitle;
 
+  /// Whether the border should always be hidden.
+  final bool noBorder;
+
   /// Spacing around the title.
   final double? titleSpacing;
 
@@ -93,6 +96,7 @@ class HeaderBar extends StatefulWidget implements PreferredSizeWidget {
       this.actions,
       this.centerActions = false,
       this.centerTitle = true,
+      this.noBorder = false,
       this.titleSpacing,
       this.backgroundColor,
       this.isActive,
@@ -159,7 +163,7 @@ class _HeaderBarState extends State<HeaderBar> {
     );
 
     final border = Border(
-      bottom: widget.backgroundColor == Colors.transparent
+      bottom: widget.noBorder || widget.backgroundColor == Colors.transparent
           ? BorderSide.none
           : defaultBorder
     );
@@ -207,7 +211,7 @@ class _HeaderBarState extends State<HeaderBar> {
           ),
         },
         child: Container(
-          decoration: BoxDecoration(
+          foregroundDecoration: BoxDecoration(
             color: backgroundColor,
             border: border,
           ),
@@ -421,31 +425,6 @@ class _PassiveTapGestureRecognizer extends TapGestureRecognizer {
 
 /// A header bar that integrates with YaruWindow to provide window controls.
 class WindowHeaderBar extends StatelessWidget implements PreferredSizeWidget {
-  /// Creates a [WindowHeaderBar].
-  const WindowHeaderBar({
-    super.key,
-    this.leading,
-    this.title,
-    this.actions,
-    this.centerActions = false,
-    this.centerTitle,
-    this.titleSpacing,
-    this.backgroundColor,
-    this.isActive,
-    this.isClosable,
-    this.isDraggable,
-    this.isMaximizable,
-    this.isMinimizable,
-    this.isRestorable,
-    this.onClose = YaruWindow.close,
-    this.onDrag = YaruWindow.drag,
-    this.onMaximize = YaruWindow.maximize,
-    this.onMinimize = YaruWindow.minimize,
-    this.onRestore = YaruWindow.restore,
-    this.onShowMenu = YaruWindow.showMenu,
-    this.heroTag = _kHeaderBarHeroTag,
-  });
-
   /// The title of the headerbar.
   final String? title;
 
@@ -460,6 +439,9 @@ class WindowHeaderBar extends StatelessWidget implements PreferredSizeWidget {
 
   /// Whether the title should be centered.
   final bool? centerTitle;
+
+  /// Whether the border should always be hidden.
+  final bool noBorder;
 
   /// Spacing around the title.
   final double? titleSpacing;
@@ -511,6 +493,32 @@ class WindowHeaderBar extends StatelessWidget implements PreferredSizeWidget {
   /// in place during page transitions. If set to `null`, no [Hero] will be used.
   final Object? heroTag;
 
+  /// Creates a [WindowHeaderBar].
+  const WindowHeaderBar({
+    super.key,
+    this.leading,
+    this.title,
+    this.actions,
+    this.centerActions = false,
+    this.centerTitle,
+    this.noBorder = false,
+    this.titleSpacing,
+    this.backgroundColor,
+    this.isActive,
+    this.isClosable,
+    this.isDraggable,
+    this.isMaximizable,
+    this.isMinimizable,
+    this.isRestorable,
+    this.onClose = YaruWindow.close,
+    this.onDrag = YaruWindow.drag,
+    this.onMaximize = YaruWindow.maximize,
+    this.onMinimize = YaruWindow.minimize,
+    this.onRestore = YaruWindow.restore,
+    this.onShowMenu = YaruWindow.showMenu,
+    this.heroTag = _kHeaderBarHeroTag,
+  });
+
   @override
   Size get preferredSize => Size(0, (leading == null && actions == null) ? _kDefaultHeaderbarHeight : _kPopulatedHeaderbarHeight);
 
@@ -542,6 +550,7 @@ class WindowHeaderBar extends StatelessWidget implements PreferredSizeWidget {
           actions: actions,
           centerActions: centerActions,
           centerTitle: centerTitle,
+          noBorder: noBorder,
           titleSpacing: titleSpacing,
           backgroundColor: backgroundColor,
           isActive: isActive ?? state?.isActive,
